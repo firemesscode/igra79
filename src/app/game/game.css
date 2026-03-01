@@ -1,0 +1,157 @@
+:root {
+    --primary: #2c3e50;
+    --green-card: #27ae60;
+    --red-card: #c0392b;
+    --bg: #ecf0f1;
+}
+:host {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg);
+    margin: 0;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    user-select: none;
+    min-height: 100vh;
+}
+h1 { margin: 5px 0; font-size: 24px; color: var(--primary); text-align: center;}
+
+.game-board {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 900px;
+    gap: 15px;
+}
+
+/* Области игроков */
+.player-area, .bot-area {
+    background: white;
+    padding: 10px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+.stats {
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: var(--primary);
+}
+
+.hand, .awoken-queens {
+    display: flex;
+    gap: 10px;
+    min-height: 120px;
+    flex-wrap: wrap;
+}
+
+/* Стол (Спящие королевы) */
+.center-table {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    justify-content: center;
+    background: rgba(39, 174, 96, 0.2);
+    padding: 15px;
+    border-radius: 10px;
+}
+
+/* Карты */
+.card {
+    width: 80px;
+    height: 115px;
+    border-radius: 8px;
+    border: 2px solid #334;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+    background-color: white;
+    font-size: 14px;
+    padding: 2px;
+    box-sizing: border-box;
+}
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 2px 6px 10px rgba(0,0,0,0.4);
+}
+.card.selected {
+    border: 3px solid #f1c40f;
+    transform: translateY(-10px);
+}
+.card.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+/* Рубашки */
+.card.back-green { background: repeating-linear-gradient(45deg, var(--green-card), var(--green-card) 10px, #2ecc71 10px, #2ecc71 20px); }
+.card.back-red { background: repeating-linear-gradient(45deg, var(--red-card), var(--red-card) 10px, #e74c3c 10px, #e74c3c 20px); }
+
+/* Лица карт */
+.card-title { font-weight: bold; font-size: 11px; margin-bottom: 5px; line-height: 1.1;}
+.card-icon { font-size: 28px; }
+.card-points { position: absolute; top: 5px; right: 5px; font-weight: bold; color: #d35400; font-size: 12px;}
+.card-points-tl { position: absolute; top: 5px; left: 5px; font-weight: bold; color: #d35400; font-size: 12px;}
+.card-number { font-size: 36px; font-weight: bold; color: var(--primary); }
+
+/* Лог и управление */
+.controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    background: white;
+    padding: 10px;
+    border-radius: 10px;
+}
+.log-box {
+    flex-grow: 1;
+    height: 60px;
+    overflow-y: auto;
+    background: #fff3cd;
+    border: 1px solid #ffeeba;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 14px;
+    color: #856404;
+}
+.btn {
+    background-color: #3498db;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.2s;
+}
+.btn:hover { background-color: #2980b9; }
+.btn:disabled { background-color: #95a5a6; cursor: not-allowed; }
+
+/* Модальное окно */
+#modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.7);
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+.modal-content {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    max-width: 400px;
+}
+.modal-content button { margin-top: 15px; }
