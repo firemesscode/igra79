@@ -1,0 +1,10 @@
+{
+  "name": "backrooms-level-0",
+  "version": "1.0.0",
+  "private": true,
+  "description": "3D Backrooms horror game — single static index.html, no build step needed",
+  "scripts": {
+    "build": "mkdir -p dist && cp index.html dist/index.html",
+    "start": "npx --yes serve ."
+  }
+}
